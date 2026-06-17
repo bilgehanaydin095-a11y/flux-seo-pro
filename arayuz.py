@@ -87,7 +87,7 @@ class PremiumPDF(FPDF):
         self.set_x(12)
         self.cell(0, 10, f"Sayfa {self.page_no()}", ln=False, align="R")
 
-# PDF ÜRETME FONKSİYONU
+# PDF ÜRETME FONKSİYONU (DÜZELTİLMİŞ)
 def generate_pdf(data, keyword, competitors=None):
     pdf = PremiumPDF(keyword=keyword)
     pdf.set_auto_page_break(auto=True, margin=20)
@@ -155,7 +155,12 @@ def generate_pdf(data, keyword, competitors=None):
         pdf.multi_cell(180, 5.5, temiz_icerik)
         pdf.ln(8)
         
-    return pdf.output(dest='S')
+    # Bytearray format çakışmasını engelleyen güvenli çıkış alanı
+    pdf_output_data = pdf.output(dest='S')
+    if isinstance(pdf_output_data, bytearray):
+        pdf_output_data = bytes(pdf_output_data)
+        
+    return pdf_output_data
 
 # KREDİ FONKSİYONLARI
 def get_or_create_credit(user):
