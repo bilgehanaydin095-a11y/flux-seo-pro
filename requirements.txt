@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn
+groq
+requests
+python-dotenv
+streamlit
+supabase
+fpdf
+google-search-results
